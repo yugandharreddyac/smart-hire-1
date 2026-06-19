@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartHire AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            SmartHire AI
+        </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>
+            AI Resume Screening &
+            Skill Recommendation System
+        </h1>
+
+        <p>
+            Upload your resume and get instant
+            AI-powered career insights,
+            skill recommendations and career guidance.
+        </p>
+
+        <!-- Upload Form -->
+        <form
+            action="/predict"
+            method="POST"
+            enctype="multipart/form-data"
+            id="uploadForm">
+
+            <div class="upload-box" id="dropArea">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h3>Drag & Drop Resume Here</h3>
+
+                <p>Supported Files: TXT, PDF</p>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".txt,.pdf"
+                    required>
+
+                <label for="resume" class="upload-btn">
+                    Choose Resume
+                </label>
+
+                <div id="file-name">
+                    No file selected
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="analyze-btn"
+                id="submitBtn">
+
+                Analyze Resume
+
+            </button>
+
+            <!-- Loading Animation -->
+            <div
+                id="loader"
+                class="loader-container">
+
+                <div class="loader"></div>
+
+                <p>
+                    Analyzing Resume...
+                </p>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+
+        <div class="card">
+            <h3>Resume Classification</h3>
+            <p>
+                Identify candidate domain instantly using AI.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Skill Extraction</h3>
+            <p>
+                Detect technical and soft skills automatically.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Skill Gap Analysis</h3>
+            <p>
+                Find missing skills for target job roles.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Course Recommendation</h3>
+            <p>
+                Suggest learning paths for career growth.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <h2>72.64%</h2>
+            <p>Model Accuracy</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>SVM</h2>
+            <p>Best Performing Model</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>TF-IDF</h2>
+            <p>Feature Extraction</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>NLP</h2>
+            <p>Text Processing</p>
+        </div>
+
+    </section>
+
+    <!-- Why SmartHire -->
+    <section class="features">
+
+        <div class="card">
+            <h3>⚡ Fast Screening</h3>
+            <p>
+                Analyze resumes within seconds.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Powered</h3>
+            <p>
+                Built using NLP and Machine Learning.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📊 ATS Scoring</h3>
+            <p>
+                Evaluate resume quality instantly.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Career Guidance</h3>
+            <p>
+                Receive skill and job recommendations.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        const fileInput =
+            document.getElementById("resume");
+
+        const fileName =
+            document.getElementById("file-name");
+
+        const dropArea =
+            document.getElementById("dropArea");
+
+        const uploadForm =
+            document.getElementById("uploadForm");
+
+        const loader =
+            document.getElementById("loader");
+
+        const submitBtn =
+            document.getElementById("submitBtn");
+
+        // Hide loader initially
+        loader.style.display = "none";
+
+        // File Selection
+        fileInput.addEventListener("change", function () {
+
+            if (fileInput.files.length > 0) {
+
+                fileName.innerHTML =
+                    "✅ " +
+                    fileInput.files[0].name;
+
+            }
+
+        });
+
+        // Drag Over
+        dropArea.addEventListener("dragover", (e) => {
+
+            e.preventDefault();
+
+            dropArea.classList.add(
+                "drag-active"
+            );
+
+        });
+
+        // Drag Leave
+        dropArea.addEventListener("dragleave", () => {
+
+            dropArea.classList.remove(
+                "drag-active"
+            );
+
+        });
+
+        // Drop File
+        dropArea.addEventListener("drop", (e) => {
+
+            e.preventDefault();
+
+            fileInput.files =
+                e.dataTransfer.files;
+
+            fileName.innerHTML =
+                "✅ " +
+                e.dataTransfer.files[0].name;
+
+            dropArea.classList.remove(
+                "drag-active"
+            );
+
+        });
+
+        // Show Loader on Submit
+        uploadForm.addEventListener(
+            "submit",
+            function () {
+
+                loader.style.display =
+                    "block";
+
+                submitBtn.disabled =
+                    true;
+
+                submitBtn.innerHTML =
+                    "Processing...";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

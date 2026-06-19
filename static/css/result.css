@@ -1,0 +1,255 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#081133;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    text-align:center;
+    font-size:65px;
+    margin-bottom:40px;
+    font-weight:700;
+}
+
+/* TOP CARDS */
+
+.top-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.card h3{
+    font-size:22px;
+    margin-bottom:25px;
+    color:#cbd5e1;
+}
+
+.big-text{
+    font-size:42px;
+    font-weight:700;
+    color:#38bdf8;
+    margin-top:20px;
+}
+
+/* ATS CIRCLE */
+
+.circle{
+    width:130px;
+    height:130px;
+
+    margin:20px auto;
+
+    border-radius:50%;
+    border:8px solid #10b981;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:42px;
+    font-weight:bold;
+
+    color:white;
+}
+
+.progress-container{
+    width:100%;
+    height:12px;
+    background:#0f172a;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.progress-bar{
+    height:100%;
+    background:#10b981;
+    border-radius:20px;
+}
+
+.strength{
+    margin-top:15px;
+    color:#10b981;
+    font-size:20px;
+    font-weight:700;
+}
+
+.confidence{
+    font-size:55px;
+    font-weight:bold;
+    color:#38bdf8;
+    margin-top:20px;
+}
+
+/* SECTIONS */
+
+.section{
+    background:#1e293b;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:25px;
+    transition:.3s;
+}
+
+.section:hover{
+    transform:translateY(-4px);
+}
+
+.section h2{
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:15px;
+}
+
+.skills span{
+    background:linear-gradient(
+        135deg,
+        #10b981,
+        #14b8a6
+    );
+
+    padding:12px 24px;
+
+    border-radius:50px;
+
+    font-size:16px;
+    font-weight:600;
+
+    color:white;
+
+    box-shadow:
+    0 4px 12px rgba(16,185,129,.35);
+
+    transition:.3s;
+}
+
+.skills span:hover{
+    transform:translateY(-3px);
+    box-shadow:
+    0 8px 20px rgba(16,185,129,.45);
+}
+
+/* JOBS */
+
+.jobs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.job-card{
+    background:#0f172a;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-size:20px;
+    transition:.3s;
+}
+
+.job-card:hover{
+    transform:translateY(-5px);
+    background:#111c42;
+}
+
+/* INSIGHT */
+
+.insight-box{
+    line-height:2;
+    font-size:20px;
+    color:#cbd5e1;
+}
+
+/* BUTTON */
+
+.btn{
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:18px 40px;
+
+    background:#10b981;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:12px;
+
+    font-size:20px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#059669;
+    transform:translateY(-3px);
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+    .top-cards{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        font-size:45px;
+    }
+
+}
+.card,
+.section{
+    animation:fadeIn .6s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}

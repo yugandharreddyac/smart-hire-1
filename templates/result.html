@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Resume Analysis Report</h1>
+
+    <!-- TOP CARDS -->
+
+    <div class="top-cards">
+
+        <!-- CATEGORY -->
+
+        <div class="card">
+
+            <h3>
+                <i class="fas fa-folder-open"></i>
+                Category
+            </h3>
+
+            <div class="big-text">
+                {{ prediction }}
+            </div>
+
+        </div>
+
+        <!-- ATS SCORE -->
+
+        <div class="card">
+
+            <h3>
+                <i class="fas fa-bullseye"></i>
+                ATS Score
+            </h3>
+
+            <div class="circle">
+                {{ ats_score }}
+            </div>
+
+            <div class="progress-container">
+
+                <div class="progress-bar"
+                     style="width: {{ ats_score }}%;">
+                </div>
+
+            </div>
+
+            <p class="strength">
+                {{ strength }} Resume
+            </p>
+
+        </div>
+
+        <!-- CONFIDENCE -->
+
+        <div class="card">
+
+            <h3>
+                <i class="fas fa-chart-line"></i>
+                Confidence
+            </h3>
+
+            <div class="confidence">
+                {{ confidence }}%
+            </div>
+
+            <div class="progress-container">
+
+                <div class="progress-bar"
+                     style="width: {{ confidence }}%;">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESUME SUMMARY -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-file-alt"></i>
+            Resume Summary
+        </h2>
+
+        <div class="insight-box">
+
+            <p>
+                📌 Predicted Category:
+                <strong>{{ prediction }}</strong>
+            </p>
+
+            <p>
+                📊 ATS Score:
+                <strong>{{ ats_score }}%</strong>
+            </p>
+
+            <p>
+                🛠 Skills Found:
+                <strong>{{ skills|length }}</strong>
+            </p>
+
+            <p>
+                ⚠ Missing Skills:
+                <strong>{{ recommended_skills|length }}</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- DETECTED SKILLS -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-tools"></i>
+            Detected Skills ({{ skills|length }})
+        </h2>
+
+        <div class="skills">
+
+            {% if skills %}
+
+                {% for skill in skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+
+            {% else %}
+
+                <span>No Skills Found</span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- MISSING SKILLS -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-exclamation-circle"></i>
+            Missing Skills ({{ recommended_skills|length }})
+        </h2>
+
+        <div class="skills">
+
+            {% if recommended_skills %}
+
+                {% for skill in recommended_skills %}
+                    <span>{{ skill }}</span>
+                {% endfor %}
+
+            {% else %}
+
+                <span>No Missing Skills</span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- RECOMMENDED COURSES -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-graduation-cap"></i>
+            Recommended Courses
+        </h2>
+
+        {% if recommended_courses %}
+
+            <div class="jobs">
+
+                {% for item in recommended_courses %}
+
+                    <div class="job-card">
+
+                        <h3>
+                            {{ item.skill }}
+                        </h3>
+
+                        <p>
+                            {{ item.course }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                No course recommendations available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- JOB RECOMMENDATIONS -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-briefcase"></i>
+            Recommended Jobs
+        </h2>
+
+        <div class="jobs">
+
+            {% for job in recommended_jobs %}
+
+                <div class="job-card">
+
+                    <h3>
+                        {{ job }}
+                    </h3>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- AI INSIGHT -->
+
+    <div class="section">
+
+        <h2>
+            <i class="fas fa-robot"></i>
+            AI Career Insight
+        </h2>
+
+        <div class="insight-box">
+
+            <p>
+                ✅ {{ career_insight }}
+            </p>
+
+            <p>
+                ✅ ATS Compatibility:
+                {{ strength }}
+            </p>
+
+            <p>
+                ✅ Suitable for
+                {{ prediction }}
+                roles
+            </p>
+
+            <p>
+                ✅ Confidence Level:
+                {{ confidence }}%
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTON -->
+
+    <div class="center">
+
+        <a href="/"
+           class="btn">
+
+            🔄 Analyze Another Resume
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html> 
